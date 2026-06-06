@@ -1066,7 +1066,122 @@ html:has(.theme-switch-input:checked) .toggle-thumb {
   }
 }
 
-/* ── 13. FOOTER ──────────────────────────── */
+/* ── 13. FLOATING STATUS BADGE ───────────── */
+.status-badge {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 999;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+
+  padding: 0.65rem 1.15rem 0.65rem 0.9rem;
+  background: var(--clr-card-bg);
+  border: 1.5px solid rgba(6, 214, 160, 0.45);
+  border-radius: var(--radius-pill);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.12),
+    0 0 0 0 rgba(6, 214, 160, 0);
+  cursor: pointer;
+
+  font-size: 0.82rem;
+  font-weight: var(--fw-bold);
+  color: var(--clr-text);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+
+  /* Float-bob animation */
+  animation: badge-float 3.6s ease-in-out infinite;
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    border-color var(--transition-base),
+    background-color 0.4s ease;
+}
+
+.status-badge:hover {
+  transform: translateY(-4px) scale(1.04);
+  border-color: #06d6a0;
+  box-shadow:
+    0 10px 36px rgba(0, 0, 0, 0.15),
+    0 0 0 6px rgba(6, 214, 160, 0.12);
+}
+
+@keyframes badge-float {
+  0%, 100% { transform: translateY(0px);   }
+  50%       { transform: translateY(-6px);  }
+}
+
+/* Outer ripple ring */
+.status-pulse {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(6, 214, 160, 0.35);
+  animation: pulse-ripple 2s ease-out infinite;
+  left: 0.9rem;
+}
+
+@keyframes pulse-ripple {
+  0%   { transform: scale(1);   opacity: 0.8; }
+  100% { transform: scale(2.6); opacity: 0;   }
+}
+
+/* Inner solid dot */
+.status-dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #06d6a0;
+  flex-shrink: 0;
+  /* A subtle inner glow */
+  box-shadow: 0 0 0 2px rgba(6, 214, 160, 0.25);
+  animation: dot-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes dot-glow {
+  from { box-shadow: 0 0 0 2px rgba(6, 214, 160, 0.2); }
+  to   { box-shadow: 0 0 8px 3px rgba(6, 214, 160, 0.55); }
+}
+
+.status-text {
+  color: var(--clr-text);
+}
+
+.status-arrow {
+  font-size: 0.9rem;
+  color: #06d6a0;
+  transition: transform var(--transition-base);
+  display: inline-block;
+}
+
+.status-badge:hover .status-arrow {
+  transform: translateX(3px);
+}
+
+/* Hide bob on reduced-motion, keep badge visible */
+@media (prefers-reduced-motion: reduce) {
+  .status-badge    { animation: none; }
+  .status-pulse    { animation: none; }
+  .status-dot      { animation: none; }
+}
+
+/* Tuck lower on very small screens so it doesn't overlap the nav */
+@media (max-width: 480px) {
+  .status-badge {
+    bottom: 1.25rem;
+    right: 1.25rem;
+    font-size: 0.76rem;
+    padding: 0.55rem 0.95rem 0.55rem 0.75rem;
+  }
+}
+
+/* ── 14. FOOTER ──────────────────────────── */
 .site-footer {
   background: var(--clr-footer-bg);
   color: var(--clr-footer-text);
