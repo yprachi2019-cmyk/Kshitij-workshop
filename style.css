@@ -729,6 +729,125 @@ html:has(.theme-switch-input:checked) .toggle-thumb {
   transition: background-color 0.4s ease;
 }
 
+/* ── Filter bar ── */
+.filter-radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.filter-bar {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1.2rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: var(--fw-medium);
+  color: var(--clr-text-muted);
+  background: var(--clr-surface-alt);
+  border: 1.5px solid var(--clr-border);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    color var(--transition-base),
+    background var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base),
+    transform var(--transition-base);
+}
+
+.filter-tab:hover {
+  border-color: var(--clr-primary);
+  color: var(--clr-primary);
+  transform: translateY(-1px);
+}
+
+.tab-count {
+  font-size: 0.7rem;
+  font-weight: var(--fw-bold);
+  background: var(--clr-border);
+  color: var(--clr-text-muted);
+  border-radius: var(--radius-pill);
+  padding: 0.1em 0.5em;
+  line-height: 1.5;
+  transition: background var(--transition-base), color var(--transition-base);
+}
+
+/* Active tab states via :has() — no JS */
+html:has(#pf-all:checked)    label[for="pf-all"],
+html:has(#pf-css:checked)    label[for="pf-css"],
+html:has(#pf-react:checked)  label[for="pf-react"],
+html:has(#pf-design:checked) label[for="pf-design"] {
+  background: var(--clr-primary);
+  border-color: var(--clr-primary);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(108, 99, 255, 0.35);
+  transform: translateY(-1px);
+}
+
+html:has(#pf-all:checked)    label[for="pf-all"]    .tab-count,
+html:has(#pf-css:checked)    label[for="pf-css"]    .tab-count,
+html:has(#pf-react:checked)  label[for="pf-react"]  .tab-count,
+html:has(#pf-design:checked) label[for="pf-design"] .tab-count {
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+
+/* ── Card filter visibility ── */
+/* When a specific filter is active, hide non-matching cards */
+html:has(#pf-css:checked)    .project-card:not([data-filter="css"]),
+html:has(#pf-react:checked)  .project-card:not([data-filter="react"]),
+html:has(#pf-design:checked) .project-card:not([data-filter="design"]) {
+  display: none;
+}
+
+/* Filtered-in cards pop in with a quick scale animation */
+@keyframes card-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+html:has(#pf-css:checked)    .project-card[data-filter="css"],
+html:has(#pf-react:checked)  .project-card[data-filter="react"],
+html:has(#pf-design:checked) .project-card[data-filter="design"],
+html:has(#pf-all:checked)    .project-card {
+  animation: card-appear 0.32s var(--ease-out) both;
+}
+
+/* Stagger the appear animation for each visible card */
+html:has(#pf-css:checked)    .project-card[data-filter="css"]:nth-of-type(1),
+html:has(#pf-react:checked)  .project-card[data-filter="react"]:nth-of-type(4),
+html:has(#pf-design:checked) .project-card[data-filter="design"]:nth-of-type(6) {
+  animation-delay: 0ms;
+}
+html:has(#pf-css:checked)    .project-card[data-filter="css"]:nth-of-type(2),
+html:has(#pf-react:checked)  .project-card[data-filter="react"]:nth-of-type(5) {
+  animation-delay: 60ms;
+}
+html:has(#pf-css:checked)    .project-card[data-filter="css"]:nth-of-type(3) {
+  animation-delay: 120ms;
+}
+
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

@@ -259,9 +259,25 @@
         <h2 class="section-heading">My Projects</h2>
         <p class="section-subtext">A selection of things I've built</p>
 
+        <!-- Filter radio inputs (hidden — CSS-only filter engine) -->
+        <div class="filter-bar" role="group" aria-label="Filter projects by technology">
+          <input type="radio" id="pf-all"    name="proj-filter" class="filter-radio" checked />
+          <input type="radio" id="pf-css"    name="proj-filter" class="filter-radio" />
+          <input type="radio" id="pf-react"  name="proj-filter" class="filter-radio" />
+          <input type="radio" id="pf-design" name="proj-filter" class="filter-radio" />
+
+          <div class="filter-tabs">
+            <label for="pf-all"    class="filter-tab">All <span class="tab-count">6</span></label>
+            <label for="pf-css"    class="filter-tab">HTML &amp; CSS <span class="tab-count">3</span></label>
+            <label for="pf-react"  class="filter-tab">React <span class="tab-count">2</span></label>
+            <label for="pf-design" class="filter-tab">Design <span class="tab-count">1</span></label>
+          </div>
+        </div>
+
         <div class="projects-grid">
 
-          <article class="project-card">
+          <!-- HTML & CSS cards -->
+          <article class="project-card" data-filter="css">
             <div class="card-accent" style="--accent: #6c63ff;"></div>
             <div class="card-body">
               <h3 class="card-title">E-Commerce Platform</h3>
@@ -272,7 +288,7 @@
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card" data-filter="css">
             <div class="card-accent" style="--accent: #f72585;"></div>
             <div class="card-body">
               <h3 class="card-title">Portfolio Template</h3>
@@ -283,7 +299,7 @@
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card" data-filter="css">
             <div class="card-accent" style="--accent: #3a86ff;"></div>
             <div class="card-body">
               <h3 class="card-title">Blog Layout UI</h3>
@@ -294,35 +310,37 @@
             </div>
           </article>
 
-          <article class="project-card">
+          <!-- React cards -->
+          <article class="project-card" data-filter="react">
             <div class="card-accent" style="--accent: #06d6a0;"></div>
             <div class="card-body">
               <h3 class="card-title">Weather Dashboard</h3>
-              <p class="card-desc">A weather app UI with card components, dynamic icon placeholders, and a clean data-driven layout designed for readability.</p>
+              <p class="card-desc">A React-powered weather app with live API integration, reusable components, dynamic icon rendering, and a clean data-driven layout.</p>
               <ul class="card-tags">
-                <li>HTML5</li><li>CSS3</li><li>Custom Props</li>
+                <li>React</li><li>CSS3</li><li>API</li>
               </ul>
             </div>
           </article>
 
-          <article class="project-card">
+          <article class="project-card" data-filter="react">
             <div class="card-accent" style="--accent: #fb8500;"></div>
             <div class="card-body">
-              <h3 class="card-title">Recipe Finder UI</h3>
-              <p class="card-desc">A culinary discovery interface with search bar styling, category filters, and an asymmetric card grid that looks great on every device.</p>
+              <h3 class="card-title">Task Manager App</h3>
+              <p class="card-desc">A React SPA with drag-and-drop task boards, category labels, priority sorting, and persistent state via localStorage — no backend needed.</p>
               <ul class="card-tags">
-                <li>HTML5</li><li>CSS3</li><li>Media Queries</li>
+                <li>React</li><li>Hooks</li><li>CSS3</li>
               </ul>
             </div>
           </article>
 
-          <article class="project-card">
+          <!-- Design card -->
+          <article class="project-card" data-filter="design">
             <div class="card-accent" style="--accent: #8338ec;"></div>
             <div class="card-body">
-              <h3 class="card-title">SaaS Landing Page</h3>
-              <p class="card-desc">A conversion-focused SaaS homepage featuring a hero section, feature highlights, pricing table, and testimonials — pure CSS, no JS.</p>
+              <h3 class="card-title">SaaS Brand System</h3>
+              <p class="card-desc">A full Figma design system — tokens, typography scale, component library, and responsive mockups — delivered as a developer-ready handoff file.</p>
               <ul class="card-tags">
-                <li>HTML5</li><li>CSS3</li><li>Variables</li>
+                <li>Figma</li><li>Design</li><li>Tokens</li>
               </ul>
             </div>
           </article>
