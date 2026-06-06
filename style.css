@@ -1571,9 +1571,72 @@ html:has(#pf-css:checked)    .project-card[data-filter="css"]:nth-of-type(3) {
   }
 }
 
-/* ── 16. RESPONSIVE DESIGN ───────────────── */
+/* ── 16. SCROLL PROGRESS BAR ─────────────── */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-name);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 9999;
+  pointer-events: none;
+  border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+}
 
-/* Tablet */
+@supports (animation-timeline: scroll()) {
+  @keyframes progress-fill {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+
+  .scroll-progress {
+    animation: progress-fill linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+/* ── 17. GLOBAL POLISH ───────────────────── */
+
+/* Text selection */
+::selection {
+  background: rgba(108, 99, 255, 0.22);
+  color: var(--clr-text);
+}
+
+/* Custom scrollbar (Chromium) */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--clr-surface-alt);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--clr-primary);
+  border-radius: var(--radius-pill);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--clr-primary-dim);
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--clr-primary) var(--clr-surface-alt);
+}
+
+/* Focus-visible ring (keyboard nav accessibility) */
+:focus-visible {
+  outline: 2.5px solid var(--clr-primary);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* ── 18. RESPONSIVE DESIGN ───────────────── */
+
+/* Tablet — 900px and below */
 @media (max-width: 900px) {
   .projects-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1594,7 +1657,34 @@ html:has(#pf-css:checked)    .project-card[data-filter="css"]:nth-of-type(3) {
   }
 }
 
+/* Mobile — 600px and below */
 @media (max-width: 600px) {
+  /* Grid collapses */
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Form */
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* Nav */
+  .nav-links {
+    gap: 1rem;
+  }
+
+  .nav-bar {
+    flex-wrap: wrap;
+    padding-block: 0.75rem;
+  }
+
+  /* Hero */
+  .hero-name {
+    letter-spacing: -1px;
+  }
+
+  /* About stats */
   .about-stats {
     flex-wrap: wrap;
     justify-content: center;
@@ -1606,6 +1696,7 @@ html:has(#pf-css:checked)    .project-card[data-filter="css"]:nth-of-type(3) {
     display: none;
   }
 
+  /* About CTA */
   .about-cta-row {
     flex-direction: column;
   }
@@ -1616,31 +1707,8 @@ html:has(#pf-css:checked)    .project-card[data-filter="css"]:nth-of-type(3) {
     justify-content: center;
     text-align: center;
   }
-}
 
-/* Mobile */
-@media (max-width: 600px) {
-  .projects-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .form-row {
-    grid-template-columns: 1fr;
-  }
-
-  .nav-links {
-    gap: 1rem;
-  }
-
-  .nav-bar {
-    flex-wrap: wrap;
-    padding-block: 0.75rem;
-  }
-
-  .hero-name {
-    letter-spacing: -1px;
-  }
-
+  /* Footer */
   .footer-inner {
     flex-direction: column;
     text-align: center;
@@ -1654,16 +1722,32 @@ html:has(#pf-css:checked)    .project-card[data-filter="css"]:nth-of-type(3) {
     align-self: center;
   }
 
+  /* Contact */
   .submit-btn {
     width: 100%;
     text-align: center;
     justify-content: center;
   }
+
+  /* Filter tabs */
+  .filter-tabs {
+    gap: 0.4rem;
+  }
+
+  .filter-tab {
+    font-size: 0.78rem;
+    padding: 0.45rem 0.9rem;
+  }
 }
 
-/* Very small screens */
+/* Very small — 380px and below */
 @media (max-width: 380px) {
   .dark-mode-label .toggle-text {
     display: none;
+  }
+
+  .status-badge {
+    bottom: 1rem;
+    right: 1rem;
   }
 }
