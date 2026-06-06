@@ -893,7 +893,180 @@ html:has(.theme-switch-input:checked) .toggle-thumb {
   transform: translateY(0);
 }
 
-/* ── 12. FOOTER ──────────────────────────── */
+/* ── 12. TESTIMONIALS SECTION ────────────── */
+.testimonials-section {
+  background: var(--clr-surface);
+  padding-block: var(--sp-xl);
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.4s ease;
+}
+
+.testi-header {
+  width: min(1100px, 92%);
+  margin-inline: auto;
+  margin-bottom: var(--sp-md);
+}
+
+/* ── Viewport & track ── */
+.testi-viewport {
+  position: relative;
+  overflow: hidden;
+  /* Mask edges for a soft fade-out effect (JS-free) */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+}
+
+.testi-track {
+  display: flex;
+  gap: 1.5rem;
+  width: max-content;
+  /* Each set is 5 cards × (380px + 1.5rem gap) ≈ 50% of total width */
+  animation: marquee-scroll 38s linear infinite;
+}
+
+/* Pause on hover — accessible & delightful */
+.testi-viewport:hover .testi-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ── Individual card ── */
+.testi-card {
+  width: 380px;
+  flex-shrink: 0;
+  background: var(--clr-card-bg);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  position: relative;
+  box-shadow: 0 4px 20px var(--clr-card-shadow);
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    background-color 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.testi-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 44px var(--clr-card-shadow);
+}
+
+/* Big decorative opening quote */
+.testi-quote-mark {
+  font-family: var(--ff-display);
+  font-size: 5rem;
+  line-height: 0.6;
+  color: var(--clr-primary);
+  opacity: 0.18;
+  user-select: none;
+  position: absolute;
+  top: 1.2rem;
+  left: 1.4rem;
+}
+
+/* Quote body */
+.testi-body {
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: var(--clr-text-muted);
+  padding-top: 1.8rem; /* clear the quote mark */
+  flex: 1;
+}
+
+/* Footer row */
+.testi-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  border-top: 1px solid var(--clr-border);
+  padding-top: 1rem;
+  transition: border-color 0.4s ease;
+}
+
+/* Initials avatar */
+.testi-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--av, var(--clr-primary));
+  color: var(--av-txt, #fff);
+  font-family: var(--ff-display);
+  font-size: 0.78rem;
+  font-weight: var(--fw-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: 0.02em;
+}
+
+.testi-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.testi-name {
+  font-size: 0.88rem;
+  font-weight: var(--fw-bold);
+  color: var(--clr-text);
+}
+
+.testi-role {
+  font-size: 0.75rem;
+  color: var(--clr-text-muted);
+}
+
+.testi-stars {
+  font-size: 0.8rem;
+  color: #f5a623;
+  letter-spacing: 1px;
+  flex-shrink: 0;
+}
+
+/* Respect user motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .testi-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: min(1100px, 92%);
+    margin-inline: auto;
+  }
+
+  .testi-viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
+    overflow: visible;
+  }
+
+  .testi-card {
+    width: clamp(280px, 45%, 380px);
+  }
+}
+
+/* ── 13. FOOTER ──────────────────────────── */
 .site-footer {
   background: var(--clr-footer-bg);
   color: var(--clr-footer-text);
