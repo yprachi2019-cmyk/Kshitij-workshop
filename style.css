@@ -337,7 +337,146 @@ html:has(.theme-switch-input:checked) .toggle-thumb {
   pointer-events: none;
 }
 
-/* ── 10. PROJECTS SECTION ────────────────── */
+/* ── 10. SKILLS SECTION ──────────────────── */
+.skills-section {
+  background: var(--clr-surface);
+  transition: background-color 0.4s ease;
+}
+
+.skills-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.skills-col-title {
+  font-family: var(--ff-display);
+  font-size: 1rem;
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--clr-primary);
+  margin-bottom: 1.5rem;
+}
+
+/* ── Progress Bars ── */
+.skill-bar-item {
+  margin-bottom: 1.4rem;
+}
+
+.skill-bar-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.45rem;
+}
+
+.skill-bar-name {
+  font-size: 0.9rem;
+  font-weight: var(--fw-medium);
+  color: var(--clr-text);
+}
+
+.skill-bar-pct {
+  font-size: 0.78rem;
+  font-weight: var(--fw-bold);
+  color: var(--clr-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.skill-bar-track {
+  height: 8px;
+  background: var(--clr-border);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  transition: background 0.4s ease;
+}
+
+@keyframes bar-grow {
+  from { width: 0; }
+  to   { width: var(--pct); }
+}
+
+.skill-bar-fill {
+  height: 100%;
+  width: var(--pct);
+  background: var(--bar-clr, var(--clr-primary));
+  border-radius: var(--radius-pill);
+  animation: bar-grow 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* Stagger each bar slightly using nth-child on the parent */
+  position: relative;
+}
+
+.skill-bar-item:nth-child(2) .skill-bar-fill { animation-delay: 0.08s; }
+.skill-bar-item:nth-child(3) .skill-bar-fill { animation-delay: 0.16s; }
+.skill-bar-item:nth-child(4) .skill-bar-fill { animation-delay: 0.24s; }
+.skill-bar-item:nth-child(5) .skill-bar-fill { animation-delay: 0.32s; }
+.skill-bar-item:nth-child(6) .skill-bar-fill { animation-delay: 0.40s; }
+
+/* Shimmer sweep on bars */
+.skill-bar-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255,255,255,0.35) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer-sweep 2s 1.1s ease-in-out infinite;
+}
+
+@keyframes shimmer-sweep {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+/* ── Badge Clusters ── */
+.badge-cluster {
+  margin-bottom: 1.6rem;
+}
+
+.badge-cluster-label {
+  font-size: 0.72rem;
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--clr-text-muted);
+  margin-bottom: 0.65rem;
+}
+
+.badge-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skill-badge {
+  font-size: 0.8rem;
+  font-weight: var(--fw-bold);
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--bdg) 15%, var(--clr-surface-alt));
+  color: var(--bdg-txt, var(--bdg));
+  border: 1.5px solid color-mix(in srgb, var(--bdg) 35%, transparent);
+  letter-spacing: 0.02em;
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    background var(--transition-base);
+  cursor: default;
+}
+
+.skill-badge:hover {
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--bdg) 35%, transparent);
+  background: color-mix(in srgb, var(--bdg) 25%, var(--clr-surface-alt));
+}
+
+/* ── 11. PROJECTS SECTION ────────────────── */
 .projects-section {
   background: var(--clr-surface);
   transition: background-color 0.4s ease;
@@ -592,6 +731,11 @@ html:has(.theme-switch-input:checked) .toggle-thumb {
 @media (max-width: 900px) {
   .projects-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .skills-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
   }
 }
 
